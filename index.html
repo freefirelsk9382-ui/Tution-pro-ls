@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuitionPro — Student Profile & Fee Manager</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --success-text: #065f46;
+      --warning: #f59e0b;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= LOGIN SCREEN ================= */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #ecfdf5 100%);
+    }
+
+    .auth-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 430px;
+      padding: 32px 26px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.14);
+      border: 1px solid var(--border);
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .auth-card h1 {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .auth-tab-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .auth-tab-btn.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .btn-gmail {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .btn-gmail:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+    .gmail-g-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: conic-gradient(from -45deg, #ea4335 110deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg);
+      color: white;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .phone-input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .country-select {
+      width: 95px;
+      padding: 11px 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .otp-banner {
+      background: var(--primary-light);
+      border: 1px dashed var(--primary);
+      color: var(--primary-hover);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: block;
+      margin: 10px auto 0;
+      text-decoration: underline;
+    }
+
+    .auth-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* ================= HEADER & LAYOUT ================= */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: white;
+      padding: 16px 0 22px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tutor-badge h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .tutor-account-pill {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .month-picker {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .month-picker::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    .main-content { padding-bottom: 90px; }
+
+    /* ================= SUMMARY CARDS ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: -12px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .summary-card span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .summary-card strong { font-size: 1.35rem; font-weight: 700; }
+
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+
+    /* ================= CONTROLS ================= */
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: white;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .select-input {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: white; }
+    .btn-warning { background: var(--warning); color: white; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.18);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* ================= STUDENT CARDS ================= */
+    .student-list {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .student-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--danger);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .student-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.1);
+    }
+
+    .student-card.paid { border-top-color: var(--success); }
+    .student-card.partial { border-top-color: var(--warning); }
+
+    .student-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .student-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .student-info h3 { font-size: 1.02rem; font-weight: 700; }
+    .student-meta { font-size: 0.82rem; color: var(--muted); }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-paid { background: var(--success-bg); color: var(--success-text); }
+    .badge-partial { background: var(--warning-bg); color: var(--warning-text); }
+    .badge-due { background: var(--danger-bg); color: var(--danger-text); }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin: 12px 0 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    .student-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* ================= PROFILE VIEW ================= */
+    .profile-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: -12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-light), #e0e7ff);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .profile-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .detail-item span {
+      color: var(--muted);
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .profile-notes {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 20px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px 12px;
+      border: none;
+      background: transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .tab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ledger-item {
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-left h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .ledger-left small { color: var(--muted); font-size: 0.82rem; }
+    .ledger-right { display: flex; align-items: center; gap: 10px; }
+
+    /* ================= FAB & BACKUP ================= */
+    .fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 50px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
+      cursor: pointer;
+      z-index: 90;
+    }
+    .fab:hover { transform: translateY(-2px); }
+
+    .backup-bar {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 450px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h2 { font-size: 1.2rem; margin-bottom: 16px; }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: white;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 600px) {
+      .summary-grid { grid-template-columns: 1fr; }
+      .summary-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .summary-card span { margin-bottom: 0; }
+      .student-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN VIEW ================= -->
+  <div id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-logo">T</div>
+      <h1>TuitionPro</h1>
+      <p class="auth-subtitle">Student profiles, fee ledger & attendance</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tabBtnGmail" onclick="switchAuthTab('gmail')">Gmail Login</button>
+        <button class="auth-tab-btn" id="tabBtnMobile" onclick="switchAuthTab('mobile')">Mobile Login</button>
+      </div>
+
+      <!-- ===== GMAIL AUTH FLOW ===== -->
+      <div id="gmailAuthPanel">
+        <!-- Step 1: Enter Gmail -->
+        <form id="gmailStep1Form" onsubmit="handleGmailContinue(event)">
+          <div class="form-group">
+            <label>Gmail Address</label>
+            <input type="email" id="loginGmailInput" required placeholder="yourname@gmail.com" />
+          </div>
+          <button type="submit" class="btn btn-gmail btn-block">
+            <span class="gmail-g-icon">G</span>
+            Continue with Gmail
+          </button>
+        </form>
+
+        <!-- Step 2: Password / Setup -->
+        <form id="gmailStep2Form" class="hidden" onsubmit="handleGmailVerify(event)">
+          <div class="otp-banner">
+            Signing in as <strong id="displayGmail"></strong>
+          </div>
+
+          <div id="gmailOtpNotice" class="otp-banner hidden" style="background: #ecfdf5; border-color: var(--success); color: var(--success-text);">
+            Demo Verification Code: <strong id="gmailDemoCode"></strong>
+          </div>
+
+          <div id="gmailPasswordGroup" class="form-group">
+            <label id="gmailPassLabel">Create Password (min 4 chars)</label>
+            <input type="password" id="loginGmailPass" minlength="4" placeholder="Enter password" />
+          </div>
+
+          <div id="gmailCodeGroup" class="form-group hidden">
+            <label>Enter 4-Digit Verification Code</label>
+            <input type="number" id="loginGmailCodeInput" placeholder="Enter code shown above" />
+          </div>
+
+          <div id="gmailNewAccountFields">
+            <div class="form-group">
+              <label>Tutor / Coaching Name</label>
+              <input type="text" id="gmailTutorName" placeholder="e.g., Rahul Sir's Tuition" />
+            </div>
+            <div class="form-group">
+              <label>Currency</label>
+              <select id="gmailCurrency">
+                <option value="₹">₹ (INR - Rupee)</option>
+                <option value="৳">৳ (BDT - Taka)</option>
+                <option value="$">$ (USD - Dollar)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign In to Dashboard</button>
+          <button type="button" id="forgotPassBtn" class="link-btn hidden" onclick="enableGmailCodeMode()">Use Demo Verification Code instead</button>
+          <button type="button" class="btn btn-outline btn-block" style="margin-top: 10px;" onclick="resetGmailStep()">← Use Another Gmail</button>
+        </form>
+      </div>
+
+      <!-- ===== MOBILE AUTH FLOW ===== -->
+      <div id="mobileAuthPanel" class="hidden">
+        <form id="phoneStepForm" onsubmit="handleSendOtp(event)">
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <div class="phone-input-group">
+              <select id="loginCountryCode" class="country-select">
+                <option value="+91">+91 (IN)</option>
+                <option value="+880">+880 (BD)</option>
+                <option value="+1">+1 (US)</option>
+                <option value="+44">+44 (UK)</option>
+              </select>
+              <input type="tel" id="loginPhone" required placeholder="Enter 10-digit number" pattern="[0-9]{6,15}" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Continue with Mobile →</button>
+        </form>
+
+        <form id="otpStepForm" class="hidden" onsubmit="handleVerifyOtp(event)">
+          <div class="otp-banner">
+            Demo Mode OTP for <strong id="displayLoginPhone"></strong>: <strong id="demoOtpDisplay"></strong>
+          </div>
+
+          <div class="form-group">
+            <label>Enter 4-Digit OTP</label>
+            <input type="number" id="loginOtpInput" required placeholder="Enter OTP shown above" />
+          </div>
+
+          <div id="mobileNewAccountFields">
+            <div class="form-group">
+              <label>Tutor / Coaching Name</label>
+              <input type="text" id="mobileTutorName" placeholder="e.g., Rahul Sir's Tuition" />
+            </div>
+            <div class="form-group">
+              <label>Currency</label>
+              <select id="mobileCurrency">
+                <option value="₹">₹ (INR - Rupee)</option>
+                <option value="৳">৳ (BDT - Taka)</option>
+                <option value="$">$ (USD - Dollar)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-block">Verify & Login</button>
+          <button type="button" class="btn btn-outline btn-block" style="margin-top: 8px;" onclick="resetMobileStep()">← Change Number</button>
+        </form>
+      </div>
+
+      <p class="auth-note">Each Gmail / Mobile account keeps its own private student ledger on this device.</p>
+    </div>
+  </div>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="appShell" class="hidden">
+
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="topbar">
+        <div class="container topbar-row">
+          <div class="tutor-badge">
+            <h1 id="headerTutorName">TuitionPro</h1>
+            <span class="tutor-account-pill" id="headerAccountLabel"></span>
+          </div>
+          <div class="topbar-actions">
+            <input type="month" id="homeMonthPicker" class="month-picker" />
+            <button class="btn btn-glass btn-sm" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <main class="container main-content">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span>Total Students</span>
+            <strong class="text-primary" id="totalStudents">0</strong>
+          </div>
+          <div class="summary-card">
+            <span id="collectedLabel">Collected</span>
+            <strong class="text-success" id="totalCollected">₹0</strong>
+          </div>
+          <div class="summary-card">
+            <span id="dueLabel">Pending Due</span>
+            <strong class="text-danger" id="totalDue">₹0</strong>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by name, batch or subject..." />
+          <select id="batchFilter" class="select-input">
+            <option value="all">All Batches</option>
+          </select>
+          <select id="statusFilter" class="select-input">
+            <option value="all">All Status</option>
+            <option value="due">Due Only</option>
+            <option value="paid">Paid Only</option>
+          </select>
+        </div>
+
+        <div id="studentList" class="student-list"></div>
+
+        <div class="backup-bar">
+          <button class="btn btn-outline btn-sm" onclick="exportData()">Export Backup (.json)</button>
+          <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+            Restore Backup
+            <input type="file" accept=".json" style="display: none;" onchange="importData(event)" />
+          </label>
+        </div>
+      </main>
+
+      <button class="fab" onclick="openStudentModal()">+ Add Student</button>
+    </div>
+
+    <!-- STUDENT PROFILE VIEW -->
+    <div id="profileView" class="hidden">
+      <div class="topbar">
+        <div class="container topbar-row">
+          <button class="btn btn-glass btn-sm" onclick="closeProfile()">← Back to Dashboard</button>
+          <span style="font-weight: 600; font-size: 0.95rem;">Student Profile & Ledger</span>
+        </div>
+      </div>
+
+      <main class="container main-content">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="student-head">
+              <div class="profile-avatar" id="profAvatar">A</div>
+              <div>
+                <h2 id="profName" style="font-size: 1.3rem; font-weight: 700;">Student Name</h2>
+                <div id="profBatchSub" style="font-size: 0.88rem; color: var(--muted);"></div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-outline btn-sm" onclick="editCurrentProfile()">Edit</button>
+              <button class="btn btn-outline btn-sm" style="color: var(--danger);" onclick="deleteCurrentProfile()">Delete</button>
+            </div>
+          </div>
+
+          <div class="profile-details-grid">
+            <div class="detail-item">
+              <span>Monthly Fee</span>
+              <strong id="profFee">₹0</strong>
+            </div>
+            <div class="detail-item">
+              <span>Guardian</span>
+              <strong id="profGuardian">-</strong>
+            </div>
+            <div class="detail-item">
+              <span>Mobile Number</span>
+              <strong id="profPhone">-</strong>
+            </div>
+            <div class="detail-item">
+              <span>Joined Date</span>
+              <strong id="profJoinDate">-</strong>
+            </div>
+          </div>
+
+          <div id="profNotesWrap" class="profile-notes hidden"></div>
+          <div class="profile-actions" id="profContactActions"></div>
+        </div>
+
+        <div class="summary-grid" style="margin-top: 14px;">
+          <div class="summary-card">
+            <span id="profDueLabel">Due This Month</span>
+            <strong class="text-danger" id="profMonthDue">₹0</strong>
+          </div>
+          <div class="summary-card">
+            <span>Total Paid (All Time)</span>
+            <strong class="text-success" id="profTotalPaid">₹0</strong>
+          </div>
+          <div class="summary-card">
+            <span id="profClassLabel">Classes This Month</span>
+            <strong class="text-primary" id="profMonthClasses">0</strong>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="btnTabPayments" onclick="switchProfileTab('payments')">Payment Ledger</button>
+          <button class="tab-btn" id="btnTabClasses" onclick="switchProfileTab('classes')">Attendance / Classes</button>
+          <button class="tab-btn" id="btnTabMonthly" onclick="switchProfileTab('monthly')">Monthly Summary</button>
+        </div>
+
+        <!-- Tab 1: Payments -->
+        <div id="tabPayments">
+          <div class="tab-header">
+            <strong>Transaction History</strong>
+            <button class="btn btn-success btn-sm" onclick="openPaymentModal()">+ Record Payment</button>
+          </div>
+          <div id="profPaymentList" class="ledger-list"></div>
+        </div>
+
+        <!-- Tab 2: Classes -->
+        <div id="tabClasses" class="hidden">
+          <div class="tab-header">
+            <strong>Class & Topic Log</strong>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button class="btn btn-outline btn-sm" onclick="quickAddTodayClass()">+ Quick Today</button>
+              <button class="btn btn-primary btn-sm" onclick="openClassModal()">+ Log with Topic</button>
+            </div>
+          </div>
+          <div id="profClassList" class="ledger-list"></div>
+        </div>
+
+        <!-- Tab 3: Monthly Summary -->
+        <div id="tabMonthly" class="hidden">
+          <div class="tab-header">
+            <strong>Month-by-Month Breakdown</strong>
+          </div>
+          <div id="profMonthlyList" class="ledger-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal">
+      <h2 id="studentModalTitle">Add New Student</h2>
+      <form id="studentForm" onsubmit="saveStudent(event)">
+        <input type="hidden" id="editStudentId" />
+        <div class="form-group">
+          <label>Student Name *</label>
+          <input type="text" id="studentName" required placeholder="e.g., Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Class / Batch *</label>
+          <input type="text" id="studentBatch" required placeholder="e.g., Class 10 - Morning" />
+        </div>
+        <div class="form-group">
+          <label>Subject (Optional)</label>
+          <input type="text" id="studentSubject" placeholder="e.g., Mathematics & Science" />
+        </div>
+        <div class="form-group">
+          <label>Guardian Name (Optional)</label>
+          <input type="text" id="studentGuardian" placeholder="e.g., Rajesh Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number (Optional)</label>
+          <input type="tel" id="studentPhone" placeholder="e.g., 9876543210" />
+        </div>
+        <div class="form-group">
+          <label>Monthly Fee *</label>
+          <input type="number" id="studentFee" required min="0" placeholder="e.g., 1500" />
+        </div>
+        <div class="form-group">
+          <label>Joined Date</label>
+          <input type="date" id="studentJoinDate" />
+        </div>
+        <div class="form-group">
+          <label>Notes / Schedule (Optional)</label>
+          <textarea id="studentNotes" rows="2" placeholder="e.g., Mon, Wed, Fri at 5 PM"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('studentModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <h2>Record Fee Payment</h2>
+      <form onsubmit="savePayment(event)">
+        <div class="form-group">
+          <label>Payment Date *</label>
+          <input type="date" id="payDate" required />
+        </div>
+        <div class="form-group">
+          <label>For Month *</label>
+          <input type="month" id="payMonth" required />
+        </div>
+        <div class="form-group">
+          <label>Amount *</label>
+          <input type="number" id="payAmount" required min="1" />
+        </div>
+        <div class="form-group">
+          <label>Payment Method / Note (Optional)</label>
+          <input type="text" id="payNote" placeholder="e.g., Cash, UPI, GPay, Bank" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('paymentModal')">Cancel</button>
+          <button type="submit" class="btn btn-success">Save Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="classModal">
+    <div class="modal">
+      <h2>Log Class Session</h2>
+      <form onsubmit="saveClassLog(event)">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="classDate" required />
+        </div>
+        <div class="form-group">
+          <label>Topic Taught / Homework (Optional)</label>
+          <input type="text" id="classTopic" placeholder="e.g., Chapter 4 - Trigonometry" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal('classModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Class</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SESSION_KEY = 'tuitionpro_active_session_v2';
+    const PROFILE_META_PREFIX = 'tuitionpro_meta_';
+    const USER_DATA_PREFIX = 'tuitionpro_data_';
+
+    let currentSession = null;
+    let appData = { students: [] };
+    let selectedProfileId = null;
+
+    // Pending Auth State
+    let pendingGmail = '';
+    let gmailUseCodeMode = false;
+    let gmailDemoCode = '';
+    let pendingPhone = '';
+    let mobileDemoOtp = '';
+
+    // ================= AUTHENTICATION =================
+    function initApp() {
+      const savedSession = localStorage.getItem(SESSION_KEY);
+      if (savedSession) {
+        try {
+          currentSession = JSON.parse(savedSession);
+          if (currentSession && currentSession.accountId) {
+            loadUserData();
+            showAppShell();
+            return;
+          }
+        } catch (e) { console.error(e); }
+      }
+      showAuthView();
+    }
+
+    function showAuthView() {
+      document.getElementById('authView').classList.remove('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      resetGmailStep();
+      resetMobileStep();
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tabBtnGmail').classList.toggle('active', tab === 'gmail');
+      document.getElementById('tabBtnMobile').classList.toggle('active', tab === 'mobile');
+      document.getElementById('gmailAuthPanel').classList.toggle('hidden', tab !== 'gmail');
+      document.getElementById('mobileAuthPanel').classList.toggle('hidden', tab !== 'mobile');
+    }
+
+    // --- GMAIL LOGIN ---
+    function handleGmailContinue(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginGmailInput').value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return alert('Please enter a valid Gmail address.');
+      }
+
+      pendingGmail = email;
+      gmailUseCodeMode = false;
+      document.getElementById('displayGmail').textContent = pendingGmail;
+      document.getElementById('loginGmailPass').value = '';
+      document.getElementById('loginGmailCodeInput').value = '';
+
+      const existingMetaRaw = localStorage.getItem(PROFILE_META_PREFIX + pendingGmail);
+      const newFields = document.getElementById('gmailNewAccountFields');
+      const passLabel = document.getElementById('gmailPassLabel');
+      const forgotBtn = document.getElementById('forgotPassBtn');
+
+      document.getElementById('gmailOtpNotice').classList.add('hidden');
+      document.getElementById('gmailCodeGroup').classList.add('hidden');
+      document.getElementById('gmailPasswordGroup').classList.remove('hidden');
+      document.getElementById('loginGmailPass').required = true;
+      document.getElementById('loginGmailCodeInput').required = false;
+
+      if (existingMetaRaw) {
+        passLabel.textContent = 'Enter Password';
+        newFields.classList.add('hidden');
+        forgotBtn.classList.remove('hidden');
+      } else {
+        passLabel.textContent = 'Create Password (min 4 characters)';
+        document.getElementById('gmailTutorName').value = '';
+        newFields.classList.remove('hidden');
+        forgotBtn.classList.add('hidden');
+      }
+
+      document.getElementById('gmailStep1Form').classList.add('hidden');
+      document.getElementById('gmailStep2Form').classList.remove('hidden');
+    }
+
+    function enableGmailCodeMode() {
+      gmailUseCodeMode = true;
+      gmailDemoCode = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('gmailDemoCode').textContent = gmailDemoCode;
+      document.getElementById('gmailOtpNotice').classList.remove('hidden');
+      document.getElementById('gmailCodeGroup').classList.remove('hidden');
+      document.getElementById('gmailPasswordGroup').classList.add('hidden');
+      document.getElementById('forgotPassBtn').classList.add('hidden');
+      document.getElementById('loginGmailPass').required = false;
+      document.getElementById('loginGmailCodeInput').required = true;
+    }
+
+    function handleGmailVerify(e) {
+      e.preventDefault();
+      const existingMetaRaw = localStorage.getItem(PROFILE_META_PREFIX + pendingGmail);
+      let meta;
+
+      if (existingMetaRaw) {
+        meta = JSON.parse(existingMetaRaw);
+        if (gmailUseCodeMode) {
+          const code = document.getElementById('loginGmailCodeInput').value.trim();
+          if (code !== gmailDemoCode) return alert('Invalid verification code.');
+        } else {
+          const pass = document.getElementById('loginGmailPass').value;
+          if (meta.password && pass !== meta.password) {
+            return alert('Incorrect password. You can click "Use Demo Verification Code instead".');
+          }
+        }
+      } else {
+        const pass = document.getElementById('loginGmailPass').value;
+        if (pass.length < 4) return alert('Password must be at least 4 characters.');
+        const tutorName = document.getElementById('gmailTutorName').value.trim() || 'My Tuition';
+        const currency = document.getElementById('gmailCurrency').value || '₹';
+
+        meta = {
+          accountId: pendingGmail,
+          authType: 'gmail',
+          email: pendingGmail,
+          name: tutorName,
+          currency,
+          password: pass
+        };
+        localStorage.setItem(PROFILE_META_PREFIX + pendingGmail, JSON.stringify(meta));
+      }
+
+      currentSession = {
+        accountId: meta.accountId,
+        authType: 'gmail',
+        email: meta.email,
+        name: meta.name,
+        currency: meta.currency
+      };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      loadUserData();
+      showAppShell();
+    }
+
+    function resetGmailStep() {
+      document.getElementById('gmailStep1Form').classList.remove('hidden');
+      document.getElementById('gmailStep2Form').classList.add('hidden');
+    }
+
+    // --- MOBILE LOGIN ---
+    function handleSendOtp(e) {
+      e.preventDefault();
+      const code = document.getElementById('loginCountryCode').value;
+      const rawPhone = document.getElementById('loginPhone').value.replace(/\D/g, '');
+      if (rawPhone.length < 6) return alert('Please enter a valid mobile number.');
+
+      pendingPhone = code + rawPhone;
+      mobileDemoOtp = String(Math.floor(1000 + Math.random() * 9000));
+
+      document.getElementById('displayLoginPhone').textContent = pendingPhone;
+      document.getElementById('demoOtpDisplay').textContent = mobileDemoOtp;
+      document.getElementById('loginOtpInput').value = '';
+
+      const existingMeta = localStorage.getItem(PROFILE_META_PREFIX + pendingPhone);
+      const newFields = document.getElementById('mobileNewAccountFields');
+      if (existingMeta) {
+        newFields.classList.add('hidden');
+      } else {
+        document.getElementById('mobileTutorName').value = '';
+        newFields.classList.remove('hidden');
+      }
+
+      document.getElementById('phoneStepForm').classList.add('hidden');
+      document.getElementById('otpStepForm').classList.remove('hidden');
+    }
+
+    function handleVerifyOtp(e) {
+      e.preventDefault();
+      const enteredOtp = document.getElementById('loginOtpInput').value.trim();
+      if (enteredOtp !== mobileDemoOtp) {
+        return alert('Invalid OTP. Please enter the 4-digit OTP shown on screen.');
+      }
+
+      const existingMetaRaw = localStorage.getItem(PROFILE_META_PREFIX + pendingPhone);
+      let meta;
+      if (existingMetaRaw) {
+        meta = JSON.parse(existingMetaRaw);
+      } else {
+        const tutorName = document.getElementById('mobileTutorName').value.trim() || 'My Tuition';
+        const currency = document.getElementById('mobileCurrency').value || '₹';
+        meta = {
+          accountId: pendingPhone,
+          authType: 'mobile',
+          phone: pendingPhone,
+          name: tutorName,
+          currency
+        };
+        localStorage.setItem(PROFILE_META_PREFIX + pendingPhone, JSON.stringify(meta));
+      }
+
+      currentSession = meta;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      loadUserData();
+      showAppShell();
+    }
+
+    function resetMobileStep() {
+      document.getElementById('phoneStepForm').classList.remove('hidden');
+      document.getElementById('otpStepForm').classList.add('hidden');
+    }
+
+    function showAppShell() {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('headerTutorName').textContent = currentSession.name || 'TuitionPro';
+      document.getElementById('headerAccountLabel').textContent = currentSession.email || currentSession.phone;
+      renderHome();
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem(SESSION_KEY);
+        currentSession = null;
+        selectedProfileId = null;
+        appData = { students: [] };
+        showAuthView();
+      }
+    }
+
+    // ================= DATA HELPERS =================
+    function loadUserData() {
+      const raw = localStorage.getItem(USER_DATA_PREFIX + currentSession.accountId);
+      if (raw) {
+        try {
+          appData = JSON.parse(raw);
+          if (!Array.isArray(appData.students)) appData.students = [];
+          return;
+        } catch (e) { console.error(e); }
+      }
+      appData = { students: [] };
+    }
+
+    function saveData() {
+      if (!currentSession) return;
+      localStorage.setItem(USER_DATA_PREFIX + currentSession.accountId, JSON.stringify(appData));
+      if (selectedProfileId) renderProfile();
+      else renderHome();
+    }
+
+    function curr() {
+      return (currentSession && currentSession.currency) ? currentSession.currency : '₹';
+    }
+
+    function formatMoney(amount) {
+      return `${curr()}${Number(amount || 0).toLocaleString('en-IN')}`;
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getCurrentMonthStr() {
+      return getTodayStr().slice(0, 7);
+    }
+
+    function formatMonthEn(monthStr) {
+      if (!monthStr) return '';
+      const [y, m] = monthStr.split('-');
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    }
+
+    function formatDateEn(dateStr) {
+      if (!dateStr) return '-';
+      const [y, m, d] = dateStr.split('-');
+      if (!y || !m || !d) return dateStr;
+      const dt = new Date(Number(y), Number(m) - 1, Number(d));
+      return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getStudentPaidForMonth(student, monthStr) {
+      return (student.payments || [])
+        .filter(p => p.month === monthStr)
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    }
+
+    function getStudentClassesForMonth(student, monthStr) {
+      return (student.classes || [])
+        .filter(c => (c.date || '').startsWith(monthStr)).length;
+    }
+
+    function getWhatsAppUrl(phone, message) {
+      let clean = phone.replace(/\D/g, '');
+      if (clean.length === 10) {
+        const sessionPhone = (currentSession && currentSession.phone) ? currentSession.phone : '';
+        const prefix = (sessionPhone.startsWith('+880') || curr() === '৳') ? '880' : '91';
+        clean = prefix + clean;
+      } else if (clean.length === 11 && clean.startsWith('01')) {
+        clean = '88' + clean;
+      }
+      return `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
+    }
+
+    // ================= CONTROLS =================
+    const homeMonthPicker = document.getElementById('homeMonthPicker');
+    homeMonthPicker.value = getCurrentMonthStr();
+    homeMonthPicker.addEventListener('change', renderHome);
+    document.getElementById('searchInput').addEventListener('input', renderHome);
+    document.getElementById('batchFilter').addEventListener('change', renderHome);
+    document.getElementById('statusFilter').addEventListener('change', renderHome);
+
+    function updateBatchDropdown() {
+      const batchSelect = document.getElementById('batchFilter');
+      const currentVal = batchSelect.value;
+      const batches = Array.from(new Set(appData.students.map(s => s.batch).filter(Boolean))).sort();
+
+      batchSelect.innerHTML = '<option value="all">All Batches</option>';
+      batches.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        batchSelect.appendChild(opt);
+      });
+      if (batches.includes(currentVal)) batchSelect.value = currentVal;
+    }
+
+    // ================= HOME VIEW =================
+    function renderHome() {
+      updateBatchDropdown();
+      const month = homeMonthPicker.value || getCurrentMonthStr();
+      const monthLabel = formatMonthEn(month);
+
+      document.getElementById('collectedLabel').textContent = `Collected (${monthLabel})`;
+      document.getElementById('dueLabel').textContent = `Pending (${monthLabel})`;
+
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const batchFilter = document.getElementById('batchFilter').value;
+      const statusFilter = document.getElementById('statusFilter').value;
+
+      let totalCollected = 0;
+      let totalDue = 0;
+
+      const listEl = document.getElementById('studentList');
+      listEl.innerHTML = '';
+
+      const filtered = appData.students.filter(s => {
+        const fee = Number(s.fee) || 0;
+        const paid = getStudentPaidForMonth(s, month);
+        const due = Math.max(0, fee - paid);
+
+        totalCollected += paid;
+        totalDue += due;
+
+        const matchSearch =
+          s.name.toLowerCase().includes(search) ||
+          s.batch.toLowerCase().includes(search) ||
+          (s.subject || '').toLowerCase().includes(search);
+
+        if (!matchSearch) return false;
+        if (batchFilter !== 'all' && s.batch !== batchFilter) return false;
+        if (statusFilter === 'paid' && due > 0) return false;
+        if (statusFilter === 'due' && due === 0) return false;
+        return true;
+      });
+
+      document.getElementById('totalStudents').textContent = appData.students.length;
+      document.getElementById('totalCollected').textContent = formatMoney(totalCollected);
+      document.getElementById('totalDue').textContent = formatMoney(totalDue);
+
+      if (appData.students.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight: 600; color: var(--text);">No student profiles yet</p>
+            <p style="margin-top: 6px;">Tap <strong>"+ Add Student"</strong> below to create your first student profile.</p>
+          </div>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No students match your current search or filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const fee = Number(s.fee) || 0;
+        const paid = getStudentPaidForMonth(s, month);
+        const due = Math.max(0, fee - paid);
+        const classes = getStudentClassesForMonth(s, month);
+        const pct = fee > 0 ? Math.min(100, Math.round((paid / fee) * 100)) : 100;
+
+        let cardClass = '';
+        let badgeClass = 'badge-due';
+        let badgeText = 'Due';
+
+        if (due === 0 && fee > 0) {
+          cardClass = 'paid';
+          badgeClass = 'badge-paid';
+          badgeText = 'Paid';
+        } else if (paid > 0 && due > 0) {
+          cardClass = 'partial';
+          badgeClass = 'badge-partial';
+          badgeText = 'Partial';
+        }
+
+        const initial = (s.name || 'S').trim().charAt(0).toUpperCase();
+        const card = document.createElement('div');
+        card.className = `student-card ${cardClass}`;
+        card.onclick = () => openProfile(s.id);
+        card.innerHTML = `
+          <div class="student-top">
+            <div class="student-head">
+              <div class="avatar-sm">${escapeHtml(initial)}</div>
+              <div class="student-info">
+                <h3>${escapeHtml(s.name)}</h3>
+                <div class="student-meta">${escapeHtml(s.batch)}${s.subject ? ' • ' + escapeHtml(s.subject) : ''}</div>
+              </div>
+            </div>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%; background: ${due === 0 ? 'var(--success)' : paid > 0 ? 'var(--warning)' : 'var(--danger)'};"></div>
+          </div>
+
+          <div class="student-bottom">
+            <div>
+              Paid: <strong class="text-success">${formatMoney(paid)}</strong> / ${formatMoney(fee)}
+            </div>
+            <div>
+              <span style="color: var(--primary); font-weight: 600;">${classes} classes • Open →</span>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    // ================= PROFILE VIEW =================
+    function openProfile(studentId) {
+      selectedProfileId = studentId;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('profileView').classList.remove('hidden');
+      window.scrollTo(0, 0);
+      renderProfile();
+    }
+
+    function closeProfile() {
+      selectedProfileId = null;
+      document.getElementById('profileView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      renderHome();
+    }
+
+    function switchProfileTab(tab) {
+      document.getElementById('btnTabPayments').classList.toggle('active', tab === 'payments');
+      document.getElementById('btnTabClasses').classList.toggle('active', tab === 'classes');
+      document.getElementById('btnTabMonthly').classList.toggle('active', tab === 'monthly');
+
+      document.getElementById('tabPayments').classList.toggle('hidden', tab !== 'payments');
+      document.getElementById('tabClasses').classList.toggle('hidden', tab !== 'classes');
+      document.getElementById('tabMonthly').classList.toggle('hidden', tab !== 'monthly');
+    }
+
+    function renderProfile() {
+      const s = appData.students.find(x => x.id === selectedProfileId);
+      if (!s) return closeProfile();
+
+      const activeMonth = homeMonthPicker.value || getCurrentMonthStr();
+      const fee = Number(s.fee) || 0;
+      const monthPaid = getStudentPaidForMonth(s, activeMonth);
+      const monthDue = Math.max(0, fee - monthPaid);
+      const monthClasses = getStudentClassesForMonth(s, activeMonth);
+      const allTimePaid = (s.payments || []).reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+
+      document.getElementById('profAvatar').textContent = (s.name || 'S').trim().charAt(0).toUpperCase();
+      document.getElementById('profName').textContent = s.name;
+      document.getElementById('profBatchSub').textContent = s.batch + (s.subject ? ` • ${s.subject}` : '');
+      document.getElementById('profFee').textContent = formatMoney(fee);
+      document.getElementById('profGuardian').textContent = s.guardian || '-';
+      document.getElementById('profPhone').textContent = s.phone || '-';
+      document.getElementById('profJoinDate').textContent = formatDateEn(s.joinDate);
+
+      const notesWrap = document.getElementById('profNotesWrap');
+      if (s.notes) {
+        notesWrap.classList.remove('hidden');
+        notesWrap.textContent = 'Notes: ' + s.notes;
+      } else {
+        notesWrap.classList.add('hidden');
+      }
+
+      const actionsEl = document.getElementById('profContactActions');
+      actionsEl.innerHTML = '';
+      if (s.phone) {
+        actionsEl.innerHTML += `<a href="tel:${escapeHtml(s.phone)}" class="btn btn-outline btn-sm">Call</a>`;
+        const msg = monthDue > 0
+          ? `Hello${s.guardian ? ' ' + s.guardian : ''}, this is a gentle reminder that ${s.name}'s tuition fee of ${formatMoney(monthDue)} for ${formatMonthEn(activeMonth)} is pending. Thank you!`
+          : `Hello${s.guardian ? ' ' + s.guardian : ''}, reaching out regarding ${s.name}'s tuition classes.`;
+        actionsEl.innerHTML += `<a href="${getWhatsAppUrl(s.phone, msg)}" target="_blank" class="btn btn-warning btn-sm">WhatsApp Reminder</a>`;
+      }
+
+      document.getElementById('profDueLabel').textContent = `Due (${formatMonthEn(activeMonth)})`;
+      document.getElementById('profMonthDue').textContent = formatMoney(monthDue);
+      document.getElementById('profTotalPaid').textContent = formatMoney(allTimePaid);
+      document.getElementById('profClassLabel').textContent = `Classes (${formatMonthEn(activeMonth)})`;
+      document.getElementById('profMonthClasses').textContent = `${monthClasses} days`;
+
+      renderProfilePayments(s);
+      renderProfileClasses(s);
+      renderProfileMonthly(s);
+    }
+
+    function renderProfilePayments(s) {
+      const container = document.getElementById('profPaymentList');
+      const payments = [...(s.payments || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      if (payments.length === 0) {
+        container.innerHTML = `<div class="empty-state">No payments recorded yet. Click "+ Record Payment" to add one.</div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      payments.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'ledger-item';
+        div.innerHTML = `
+          <div class="ledger-left">
+            <h4>Fee for ${formatMonthEn(p.month)}</h4>
+            <small>Paid on ${formatDateEn(p.date)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</small>
+          </div>
+          <div class="ledger-right">
+            <strong class="text-success">+${formatMoney(p.amount)}</strong>
+            <button class="btn btn-outline btn-sm" style="color: var(--danger);" onclick="deletePayment('${p.id}')">Remove</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderProfileClasses(s) {
+      const container = document.getElementById('profClassList');
+      const classes = [...(s.classes || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      if (classes.length === 0) {
+        container.innerHTML = `<div class="empty-state">No class sessions logged yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      classes.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'ledger-item';
+        div.innerHTML = `
+          <div class="ledger-left">
+            <h4>${formatDateEn(c.date)}</h4>
+            <small>${c.topic ? escapeHtml(c.topic) : 'Regular class session completed'}</small>
+          </div>
+          <div class="ledger-right">
+            <button class="btn btn-outline btn-sm" style="color: var(--danger);" onclick="deleteClassLog('${c.id}')">Remove</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderProfileMonthly(s) {
+      const container = document.getElementById('profMonthlyList');
+      const fee = Number(s.fee) || 0;
+      const monthSet = new Set();
+
+      const curMonth = getCurrentMonthStr();
+      monthSet.add(curMonth);
+      if (homeMonthPicker.value) monthSet.add(homeMonthPicker.value);
+      (s.payments || []).forEach(p => { if (p.month) monthSet.add(p.month); });
+      (s.classes || []).forEach(c => { if (c.date) monthSet.add(c.date.slice(0, 7)); });
+
+      if (s.joinDate) {
+        let [jy, jm] = s.joinDate.slice(0, 7).split('-').map(Number);
+        const [cy, cm] = curMonth.split('-').map(Number);
+        let count = 0;
+        while ((jy < cy || (jy === cy && jm <= cm)) && count < 24) {
+          monthSet.add(`${jy}-${String(jm).padStart(2, '0')}`);
+          jm++;
+          if (jm > 12) { jm = 1; jy++; }
+          count++;
+        }
+      }
+
+      const months = Array.from(monthSet).sort().reverse();
+      container.innerHTML = '';
+
+      months.forEach(m => {
+        const paid = getStudentPaidForMonth(s, m);
+        const due = Math.max(0, fee - paid);
+        const clsCount = getStudentClassesForMonth(s, m);
+
+        let badge = `<span class="badge badge-due">Due ${formatMoney(due)}</span>`;
+        if (due === 0 && fee > 0) badge = `<span class="badge badge-paid">Paid</span>`;
+        else if (paid > 0) badge = `<span class="badge badge-partial">Partial (Due ${formatMoney(due)})</span>`;
+
+        const div = document.createElement('div');
+        div.className = 'ledger-item';
+        div.innerHTML = `
+          <div class="ledger-left">
+            <h4>${formatMonthEn(m)}</h4>
+            <small>${clsCount} classes • Paid ${formatMoney(paid)} of ${formatMoney(fee)}</small>
+          </div>
+          <div class="ledger-right">
+            ${badge}
+            ${due > 0 ? `<button class="btn btn-success btn-sm" onclick="openPaymentModal('${m}', ${due})">Collect</button>` : ''}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // ================= MODALS & CRUD =================
+    function openStudentModal(studentId = null) {
+      document.getElementById('studentForm').reset();
+      document.getElementById('editStudentId').value = '';
+      document.getElementById('studentJoinDate').value = getTodayStr();
+
+      if (studentId) {
+        const s = appData.students.find(x => x.id === studentId);
+        if (!s) return;
+        document.getElementById('studentModalTitle').textContent = 'Edit Student Profile';
+        document.getElementById('editStudentId').value = s.id;
+        document.getElementById('studentName').value = s.name;
+        document.getElementById('studentBatch').value = s.batch;
+        document.getElementById('studentSubject').value = s.subject || '';
+        document.getElementById('studentGuardian').value = s.guardian || '';
+        document.getElementById('studentPhone').value = s.phone || '';
+        document.getElementById('studentFee').value = s.fee;
+        document.getElementById('studentJoinDate').value = s.joinDate || getTodayStr();
+        document.getElementById('studentNotes').value = s.notes || '';
+      } else {
+        document.getElementById('studentModalTitle').textContent = 'Add New Student';
+      }
+      document.getElementById('studentModal').classList.add('active');
+    }
+
+    function editCurrentProfile() {
+      if (selectedProfileId) openStudentModal(selectedProfileId);
+    }
+
+    function saveStudent(e) {
+      e.preventDefault();
+      const id = document.getElementById('editStudentId').value;
+      const data = {
+        name: document.getElementById('studentName').value.trim(),
+        batch: document.getElementById('studentBatch').value.trim(),
+        subject: document.getElementById('studentSubject').value.trim(),
+        guardian: document.getElementById('studentGuardian').value.trim(),
+        phone: document.getElementById('studentPhone').value.trim(),
+        fee: Number(document.getElementById('studentFee').value) || 0,
+        joinDate: document.getElementById('studentJoinDate').value || getTodayStr(),
+        notes: document.getElementById('studentNotes').value.trim()
+      };
+
+      if (id) {
+        const idx = appData.students.findIndex(x => x.id === id);
+        if (idx !== -1) appData.students[idx] = { ...appData.students[idx], ...data };
+      } else {
+        appData.students.push({
+          id: 'stu_' + Date.now(),
+          ...data,
+          payments: [],
+          classes: []
+        });
+      }
+      closeModal('studentModal');
+      saveData();
+    }
+
+    function deleteCurrentProfile() {
+      if (!selectedProfileId) return;
+      if (confirm('Delete this student profile and all associated records permanently?')) {
+        appData.students = appData.students.filter(s => s.id !== selectedProfileId);
+        localStorage.setItem(USER_DATA_PREFIX + currentSession.accountId, JSON.stringify(appData));
+        closeProfile();
+      }
+    }
+
+    function openPaymentModal(presetMonth = null, presetAmount = null) {
+      const s = appData.students.find(x => x.id === selectedProfileId);
+      if (!s) return;
+
+      const targetMonth = presetMonth || homeMonthPicker.value || getCurrentMonthStr();
+      const paid = getStudentPaidForMonth(s, targetMonth);
+      const due = Math.max(0, (Number(s.fee) || 0) - paid);
+
+      document.getElementById('payDate').value = getTodayStr();
+      document.getElementById('payMonth').value = targetMonth;
+      document.getElementById('payAmount').value = presetAmount !== null ? presetAmount : (due > 0 ? due : s.fee);
+      document.getElementById('payNote').value = '';
+      document.getElementById('paymentModal').classList.add('active');
+    }
+
+    function savePayment(e) {
+      e.preventDefault();
+      const s = appData.students.find(x => x.id === selectedProfileId);
+      if (!s) return;
+      if (!s.payments) s.payments = [];
+
+      s.payments.push({
+        id: 'pay_' + Date.now(),
+        date: document.getElementById('payDate').value,
+        month: document.getElementById('payMonth').value,
+        amount: Number(document.getElementById('payAmount').value) || 0,
+        note: document.getElementById('payNote').value.trim()
+      });
+
+      closeModal('paymentModal');
+      saveData();
+    }
+
+    function deletePayment(payId) {
+      const s = appData.students.find(x => x.id === selectedProfileId);
+      if (!s) return;
+      if (confirm('Remove this payment record?')) {
+        s.payments = (s.payments || []).filter(p => p.id !== payId);
+        saveData();
+      }
+    }
+
+    function quickAddTodayClass() {
+      const s = appData.students.find(x => x.id === selectedProfileId);
+      if (!s) return;
+      if (!s.classes) s.classes = [];
+      s.classes.push({
+        id: 'cls_' + Date.now(),
+        date: getTodayStr(),
+        topic: ''
+      });
+      saveData();
+    }
+
+    function openClassModal() {
+      document.getElementById('classDate').value = getTodayStr();
+      document.getElementById('classTopic').value = '';
+      document.getElementById('classModal').classList.add('active');
+    }
+
+    function saveClassLog(e) {
+      e.preventDefault();
+      const s = appData.students.find(x => x.id === selectedProfileId);
+      if (!s) return;
+      if (!s.classes) s.classes = [];
+
+      s.classes.push({
+        id: 'cls_' + Date.now(),
+        date: document.getElementById('classDate').value,
+        topic: document.getElementById('classTopic').value.trim()
+      });
+
+      closeModal('classModal');
+      saveData();
+    }
+
+    function deleteClassLog(classId) {
+      const s = appData.students.find(x => x.id === selectedProfileId);
+      if (!s) return;
+      if (confirm('Remove this class log?')) {
+        s.classes = (s.classes || []).filter(c => c.id !== classId);
+        saveData();
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // ================= BACKUP =================
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tuitionpro-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.students)) {
+            appData = parsed;
+            saveData();
+            alert('Backup restored successfully!');
+          } else {
+            alert('Invalid backup file.');
+          }
+        } catch (err) {
+          alert('Could not read the backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Start app
+    initApp();
+  </script>
+</body>
+</html>
